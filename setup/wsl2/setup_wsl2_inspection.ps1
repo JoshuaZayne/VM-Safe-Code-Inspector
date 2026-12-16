@@ -31,7 +31,7 @@ if ($build -lt 19041) {
     Write-Host "Current build: $build" -ForegroundColor Red
     exit 1
 }
-Write-Host "✓ Windows version compatible (build $build)" -ForegroundColor Green
+Write-Host "[+] Windows version compatible (build $build)" -ForegroundColor Green
 Write-Host ""
 
 # Enable WSL2
@@ -46,7 +46,7 @@ if ($null -eq $wslInstalled) {
     wsl --set-default-version 2 2>&1 | Out-Null
 }
 
-Write-Host "✓ WSL2 enabled" -ForegroundColor Green
+Write-Host "[+] WSL2 enabled" -ForegroundColor Green
 Write-Host ""
 
 # Configure WSL2 resources
@@ -67,7 +67,7 @@ appendWindowsPath=false
 
 $configPath = "$env:USERPROFILE\.wslconfig"
 $wslConfig | Set-Content -Path $configPath -Encoding UTF8
-Write-Host "✓ WSL2 resources configured ($configPath)" -ForegroundColor Green
+Write-Host "[+] WSL2 resources configured ($configPath)" -ForegroundColor Green
 Write-Host ""
 
 # Install inspection tools in WSL2
@@ -112,16 +112,16 @@ echo "Run: ./run_inspection.sh /path/to/code"
 
 Write-Host "  Launching WSL2 to install tools..." -ForegroundColor Gray
 $setupScript | wsl -d Ubuntu-22.04 bash 2>&1 | Out-Null
-Write-Host "✓ Inspection tools installed" -ForegroundColor Green
+Write-Host "[+] Inspection tools installed" -ForegroundColor Green
 Write-Host ""
 
 # Verify installation
 Write-Host "[5/5] Verifying installation..." -ForegroundColor Yellow
 $testCmd = wsl -d Ubuntu-22.04 bash -c "gcc --version | head -1"
 if ($LASTEXITCODE -eq 0) {
-    Write-Host "✓ Compilation tools verified" -ForegroundColor Green
+    Write-Host "[+] Compilation tools verified" -ForegroundColor Green
 } else {
-    Write-Host "⚠ Warning: Could not verify compilation tools" -ForegroundColor Yellow
+    Write-Host "[!] Warning: Could not verify compilation tools" -ForegroundColor Yellow
 }
 Write-Host ""
 

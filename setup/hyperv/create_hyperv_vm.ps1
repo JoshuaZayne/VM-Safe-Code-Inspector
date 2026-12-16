@@ -67,21 +67,21 @@ Write-Host ""
 # Verify prerequisites
 Write-Host "[1/7] Verifying Hyper-V..." -ForegroundColor Yellow
 Test-HyperVAvailable
-Write-Host "✓ Hyper-V is enabled and available" -ForegroundColor Green
+Write-Host "[+] Hyper-V is enabled and available" -ForegroundColor Green
 Write-Host ""
 
 Write-Host "[2/7] Checking ISO file..." -ForegroundColor Yellow
 Test-ISOFile
-Write-Host "✓ ISO file verified: $OSPath" -ForegroundColor Green
+Write-Host "[+] ISO file verified: $OSPath" -ForegroundColor Green
 Write-Host ""
 
 # Create VHD storage directory
 Write-Host "[3/7] Preparing disk storage..." -ForegroundColor Yellow
 if (-not (Test-Path $VHDPath)) {
     New-Item -ItemType Directory -Path $VHDPath -Force | Out-Null
-    Write-Host "✓ Created VHD directory: $VHDPath" -ForegroundColor Green
+    Write-Host "[+] Created VHD directory: $VHDPath" -ForegroundColor Green
 } else {
-    Write-Host "✓ Using existing VHD directory: $VHDPath" -ForegroundColor Green
+    Write-Host "[+] Using existing VHD directory: $VHDPath" -ForegroundColor Green
 }
 Write-Host ""
 
@@ -92,7 +92,7 @@ $diskPath = "$VHDPath\$VMName.vhdx"
 $diskSizeBytes = $DiskSizeGB * 1GB
 
 New-VHD -Path $diskPath -SizeBytes $diskSizeBytes -Dynamic 2>&1 | Out-Null
-Write-Host "✓ Virtual disk created: $diskPath" -ForegroundColor Green
+Write-Host "[+] Virtual disk created: $diskPath" -ForegroundColor Green
 Write-Host ""
 
 # Create VM
@@ -107,7 +107,7 @@ New-VM -Name $VMName `
     -VHDPath $diskPath `
     -Path "C:\ProgramData\Microsoft\Windows\Hyper-V" 2>&1 | Out-Null
 
-Write-Host "✓ VM created" -ForegroundColor Green
+Write-Host "[+] VM created" -ForegroundColor Green
 Write-Host ""
 
 # Configure VM
@@ -138,7 +138,7 @@ Connect-VMNetworkAdapter -VMName $VMName -SwitchName "code-inspector-internal" 2
 Disable-VMIntegrationService -VMName $VMName -Name "Guest Service Interface" 2>&1 | Out-Null
 Disable-VMIntegrationService -VMName $VMName -Name "Heartbeat" 2>&1 | Out-Null
 
-Write-Host "✓ VM configured" -ForegroundColor Green
+Write-Host "[+] VM configured" -ForegroundColor Green
 Write-Host ""
 
 # Apply security settings
@@ -150,7 +150,7 @@ Set-VM -Name $VMName -ProcessorWeight 50 2>&1 | Out-Null
 # Configure checkpoints (snapshots)
 Set-VMCheckpointConfiguration -VMName $VMName -CheckpointType Disabled 2>&1 | Out-Null
 
-Write-Host "✓ Security hardening applied" -ForegroundColor Green
+Write-Host "[+] Security hardening applied" -ForegroundColor Green
 Write-Host ""
 
 Write-Host "========================================" -ForegroundColor Green

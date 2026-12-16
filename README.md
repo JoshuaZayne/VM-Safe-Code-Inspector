@@ -8,20 +8,20 @@ A comprehensive toolkit for sandboxing code evaluation with three isolation opti
 
 ## Features
 
-✅ **Three VM Options** - VirtualBox, WSL2, Hyper-V (pick any or all)  
-✅ **Automated Setup** - One-command VM creation and configuration  
-✅ **Static Analysis** - Code inspection for dangerous functions  
-✅ **Dynamic Analysis** - Memory sanitizers (AddressSanitizer, UBSan)  
-✅ **GGUF Testing** - 1,250+ tests for ML model validation  
-✅ **Fuzzing** - Malformed input testing  
-✅ **Attestation** - SHA256 hashing and audit trails  
-✅ **Automated Reports** - Inspection results with verdict  
+[*] Three VM Options - VirtualBox, WSL2, Hyper-V (pick any or all)  
+[*] Automated Setup - One-command VM creation and configuration  
+[*] Static Analysis - Code inspection for dangerous functions  
+[*] Dynamic Analysis - Memory sanitizers (AddressSanitizer, UBSan)  
+[*] GGUF Testing - 1,250+ tests for ML model validation  
+[*] Fuzzing - Malformed input testing  
+[*] Attestation - SHA256 hashing and audit trails  
+[*] Automated Reports - Inspection results with verdict  
 
 ---
 
 ## Quick Start
 
-### **Option 1: VirtualBox (Recommended for Full Isolation)**
+### Option 1: VirtualBox (Recommended for Full Isolation)
 
 ```bash
 # Windows (PowerShell)
@@ -32,7 +32,7 @@ bash ~/setup_inspection_env.sh
 ./run_inspection.sh /path/to/code
 ```
 
-### **Option 2: WSL2 (Lightweight, No VM Overhead)**
+### Option 2: WSL2 (Lightweight, No VM Overhead)
 
 ```bash
 # Windows (PowerShell)
@@ -43,7 +43,7 @@ bash ~/setup_inspection_env.sh
 ./run_inspection.sh /path/to/code
 ```
 
-### **Option 3: Hyper-V (Windows-Native Hypervisor)**
+### Option 3: Hyper-V (Windows-Native Hypervisor)
 
 ```bash
 # Windows (PowerShell, requires admin)
@@ -108,21 +108,21 @@ VM-Safe-Code-Inspector/
 
 ## Inspection Process
 
-### **Phase 1: VM Setup**
+### Phase 1: VM Setup
 - Create isolated environment with no internet access
 - Install build tools, sanitizers, and inspection tools
 - Configure security limits and resource caps
 
-### **Phase 2: Code Transfer**
+### Phase 2: Code Transfer
 - Transfer code to VM via USB, network transfer, or git clone
 - Verify checksums match production copy
 
-### **Phase 3: Static Analysis**
+### Phase 3: Static Analysis
 - Scan for dangerous functions (strcpy, system, exec, fork)
 - Check for credential handling
 - Verify dependency list
 
-### **Phase 4: Build Phase**
+### Phase 4: Build Phase
 ```bash
 # Build with maximum security flags
 cmake -B build \
@@ -131,19 +131,19 @@ cmake -B build \
 make -C build
 ```
 
-### **Phase 5: Dynamic Testing**
+### Phase 5: Dynamic Testing
 - Run with AddressSanitizer (memory errors)
 - Run with UBSan (undefined behavior)
 - Test with fuzzing inputs
 - Run GGUF comprehensive tests (if applicable)
 
-### **Phase 6: Report & Decision**
+### Phase 6: Report and Decision
 - Generate inspection report with findings
 - Create attestation (SHA256 hash)
 - Decision: SAFE TO DEPLOY or QUARANTINE
 
-### **Phase 7: Safe Transfer**
-If passed: Transfer binary to production with attestation  
+### Phase 7: Safe Transfer
+If passed: Transfer binary to production with attestation
 If failed: Document issues and keep in quarantine
 
 ---
@@ -229,15 +229,15 @@ grep -i "crash\|segfault\|abort" results/*.log
 | **Overhead** | Medium | Low | Low |
 | **Setup Time** | 10-15 min | 5 min | 10-15 min |
 | **Linux Support** | Full | Native | Full |
-| **Network Isolation** | ✅ | ⚠️ | ✅ |
+| **Network Isolation** | Yes | Partial | Yes |
 | **Performance** | Good | Excellent | Excellent |
-| **Linux Desktop** | ✅ | ❌ | ✅ |
-| **Free** | ✅ | ✅ | ✅ |
+| **Linux Desktop** | Yes | No | Yes |
+| **Free** | Yes | Yes | Yes |
 
-**Recommendation:**
-- **Full isolation needed?** → VirtualBox or Hyper-V
-- **Quick setup, good enough?** → WSL2
-- **Want to try all options?** → This toolkit supports all three!
+Recommendation:
+- Full isolation needed? -> VirtualBox or Hyper-V
+- Quick setup, good enough? -> WSL2
+- Want to try all options? -> This toolkit supports all three!
 
 ---
 
@@ -253,29 +253,29 @@ We assume untrusted code may:
 
 ### Our Defense
 
-- **Isolation**: VM boundary prevents host access
-- **Resource Limits**: Memory/CPU caps prevent DoS
-- **Sanitizers**: Memory errors detected and logged
-- **Analysis**: Code patterns flagged before execution
-- **Logging**: All actions recorded for audit trail
+- Isolation: VM boundary prevents host access
+- Resource Limits: Memory/CPU caps prevent DoS
+- Sanitizers: Memory errors detected and logged
+- Analysis: Code patterns flagged before execution
+- Logging: All actions recorded for audit trail
 
 ### What We Detect
 
-✅ Buffer overflows (AddressSanitizer)  
-✅ Use-after-free errors  
-✅ Memory leaks  
-✅ Undefined behavior (UBSan)  
-✅ Dangerous functions  
-✅ Hardcoded credentials  
-✅ Network connections  
-✅ GGUF model anomalies  
-✅ Fuzzing crashes  
+[*] Buffer overflows (AddressSanitizer)
+[*] Use-after-free errors
+[*] Memory leaks
+[*] Undefined behavior (UBSan)
+[*] Dangerous functions
+[*] Hardcoded credentials
+[*] Network connections
+[*] GGUF model anomalies
+[*] Fuzzing crashes
 
 ### What We Don't Detect
 
-❌ Logic bugs in safe code (use code review)  
-❌ Performance issues (use benchmarking)  
-❌ Cryptographic weaknesses (use crypto review)  
+[x] Logic bugs in safe code (use code review)
+[x] Performance issues (use benchmarking)
+[x] Cryptographic weaknesses (use crypto review)  
 
 ---
 
@@ -283,7 +283,7 @@ We assume untrusted code may:
 
 Inspection generates three types of reports:
 
-### **1. Summary Report** (JSON)
+### 1. Summary Report (JSON)
 ```json
 {
   "timestamp": "2026-12-16T10:30:00",
@@ -297,13 +297,13 @@ Inspection generates three types of reports:
 }
 ```
 
-### **2. Detailed Report** (Markdown)
+### 2. Detailed Report (Markdown)
 - Full test results by category
 - Security findings
 - Performance metrics
 - Recommendations
 
-### **3. Attestation** (Text)
+### 3. Attestation (Text)
 ```
 Build Attestation
 
@@ -419,7 +419,7 @@ Issues and questions:
 
 ---
 
-**Ready to safely inspect untrusted code?**
+Ready to safely inspect untrusted code?
 
 ```bash
 git clone https://github.com/JoshuaZayne/VM-Safe-Code-Inspector.git
@@ -427,5 +427,5 @@ cd VM-Safe-Code-Inspector
 ./run_inspection.sh /path/to/code
 ```
 
-Generated: 2026-12-16  
+Generated: 2026-12-16
 Maintained by: Claude Security Team

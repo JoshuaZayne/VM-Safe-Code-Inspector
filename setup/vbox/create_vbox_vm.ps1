@@ -65,13 +65,13 @@ Write-Host ""
 Write-Host "[1/7] Verifying prerequisites..." -ForegroundColor Yellow
 $vboxCmd = Test-VirtualBoxInstalled
 Test-ISOFile
-Write-Host "✓ VirtualBox found and ISO verified" -ForegroundColor Green
+Write-Host "[+] VirtualBox found and ISO verified" -ForegroundColor Green
 Write-Host ""
 
 # Create VM
 Write-Host "[2/7] Creating VM: $VMName" -ForegroundColor Yellow
 & $vboxCmd createvm --name $VMName --ostype Ubuntu_64 --register 2>&1 | Out-Null
-Write-Host "✓ VM registered" -ForegroundColor Green
+Write-Host "[+] VM registered" -ForegroundColor Green
 Write-Host ""
 
 # Configure VM
@@ -82,14 +82,14 @@ Write-Host "  Disk: $DiskSize MB" -ForegroundColor Gray
 
 & $vboxCmd modifyvm $VMName --memory $RAM --vram $VRAM --cpus 4 2>&1 | Out-Null
 & $vboxCmd modifyvm $VMName --boot1 dvd --boot2 disk 2>&1 | Out-Null
-Write-Host "✓ VM resources configured" -ForegroundColor Green
+Write-Host "[+] VM resources configured" -ForegroundColor Green
 Write-Host ""
 
 # Create virtual disk
 Write-Host "[4/7] Creating virtual disk..." -ForegroundColor Yellow
 $diskPath = "C:\Users\$env:USERNAME\VirtualBox VMs\$VMName\disk.vdi"
 & $vboxCmd createhd --filename $diskPath --size $DiskSize --format VDI 2>&1 | Out-Null
-Write-Host "✓ Virtual disk created: $diskPath" -ForegroundColor Green
+Write-Host "[+] Virtual disk created: $diskPath" -ForegroundColor Green
 Write-Host ""
 
 # Attach storage
@@ -98,21 +98,21 @@ Write-Host "[5/7] Attaching storage..." -ForegroundColor Yellow
 & $vboxCmd storageattach $VMName --storagectl "IDE Controller" --port 0 --device 0 --type dvddrive --medium $OSPath 2>&1 | Out-Null
 & $vboxCmd storagectl $VMName --name "SATA Controller" --add sata 2>&1 | Out-Null
 & $vboxCmd storageattach $VMName --storagectl "SATA Controller" --port 0 --device 0 --type hdd --medium $diskPath 2>&1 | Out-Null
-Write-Host "✓ Storage attached" -ForegroundColor Green
+Write-Host "[+] Storage attached" -ForegroundColor Green
 Write-Host ""
 
 # Configure networking (Host-only, no internet)
 Write-Host "[6/7] Configuring networking (host-only isolation)..." -ForegroundColor Yellow
 & $vboxCmd modifyvm $VMName --nic1 hostonly --hostonlyadapter1 "VirtualBox Host-Only Ethernet Adapter" 2>&1 | Out-Null
 & $vboxCmd modifyvm $VMName --nic2 none 2>&1 | Out-Null
-Write-Host "✓ Networking configured (isolated)" -ForegroundColor Green
+Write-Host "[+] Networking configured (isolated)" -ForegroundColor Green
 Write-Host ""
 
 # Configure security
 Write-Host "[7/7] Configuring security settings..." -ForegroundColor Yellow
 & $vboxCmd modifyvm $VMName --clipboard disabled --draganddrop disabled 2>&1 | Out-Null
 & $vboxCmd modifyvm $VMName --memory-balloon-device on 2>&1 | Out-Null
-Write-Host "✓ Security hardening applied" -ForegroundColor Green
+Write-Host "[+] Security hardening applied" -ForegroundColor Green
 Write-Host ""
 
 Write-Host "========================================" -ForegroundColor Green
