@@ -1,0 +1,38 @@
+# Results
+results/
+*.log
+*.json
+*.txt
+!results/.gitkeep
+!docs/SAMPLE_REPORT.md
+
+# Build artifacts
+build/
+cmake-build-*/
+*.o
+*.a
+*.so
+*.dylib
+
+# VM files
+*.vdi
+*.vhdx
+*.vmdk
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
